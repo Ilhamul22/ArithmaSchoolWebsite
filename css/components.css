@@ -409,6 +409,14 @@
   padding-right: 42px; /* Memberi ruang agar teks password tidak bertumpukan dengan ikon */
 }
 
+/* Hilangkan ikon mata/clear bawaan browser (Edge/IE) agar tidak dobel */
+.password-input-wrap input::-ms-reveal,
+.password-input-wrap input::-ms-clear,
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 .password-toggle-btn {
   position: absolute;
   right: 12px;

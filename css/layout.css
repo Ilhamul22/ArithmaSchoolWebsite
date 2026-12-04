@@ -435,6 +435,21 @@
   }
 }
 
+@media (max-width: 768px) {
+  /* Khusus tampilan HP: dorong tombol Mulai Petualangan & Profil Pengembang ke bawah agar bagian tengah tidak menumpuk */
+  #page-1 .page-content-wrapper {
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+    padding-top: 8px !important;
+    padding-bottom: 12px !important;
+  }
+
+  #page-1 .page-content-wrapper > div:last-child {
+    margin-top: auto !important;
+    padding-top: 24px;
+  }
+}
+
 @media (max-width: 480px) {
   .screen-page {
     padding: 10px calc(10px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)) !important;

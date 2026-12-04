@@ -185,11 +185,11 @@ function showFeatureInfoModal() {
   playSFX('click');
   showModal(
     '📖 Panduan Lengkap 3 Menu Utama',
-    `<strong>C. Menu 1: Penguatan Konsep (Kartu Flip Interaktif)</strong><br>
+    `<strong>A. Menu 1: Penguatan Konsep (Kartu Flip Interaktif)</strong><br>
     Menguji ingatan mengenai definisi barisan dan deret, nilai beda, serta rumus dasar. Posisi kartu diacak otomatis setiap kali masuk menu dan tetap sama selama membuka kartu. Setiap kartu diklik akan membalik menampilkan pertanyaan & pilihan jawaban, disertai umpan balik warna, efek suara, dan penjelasan singkat.<br><br>
-    <strong>D. Menu 2: Tantangan & Pemodelan Mandiri (Studio Arsitek)</strong><br>
+    <strong>B. Menu 2: Tantangan & Pemodelan Mandiri (Studio Arsitek)</strong><br>
     Menyusun objek visual dan merumuskan bentuk matematikanya secara mandiri lewat 4 pilihan kasus nyata: Penataan kursi teater, penumpukan pipa konstruksi, pengamatan sel biologi, dan perencanaan tabungan. Siswa mengatur stok objek dengan tombol (+)/(-), mengetikkan barisan manual, memasukkan nilai suku pertama (a), beda (b), merumuskan Un dan Sn, lalu menekan tombol uji kecocokan.<br><br>
-    <strong>E. Menu 3: Asesmen, Refleksi, dan Sertifikat Digital</strong><br>
+    <strong>C. Menu 3: Asesmen, Refleksi, dan Sertifikat Digital</strong><br>
     Memuat game petualangan karakter berjalan dari rumah ke sekolah dengan rintangan kuis (pilihan ganda, benar/salah, isian singkat) lengkap pembahasan detail langkah hitung. Dilanjutkan jurnal refleksi diri (Ya/Tidak/Ragu-Ragu) dan penerbitan Sertifikat Kelulusan Digital 3 Aspek Utama yang dapat diunduh langsung sebagai file gambar PNG!`,
     'info'
   );
