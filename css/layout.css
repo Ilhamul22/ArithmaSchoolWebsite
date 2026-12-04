@@ -60,6 +60,15 @@
   font-size: 16px;
 }
 
+.logo-badge .badge-logo-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
 .top-controls {
   display: flex;
   align-items: center;
@@ -292,6 +301,11 @@
     flex-shrink: 0;
   }
 
+  .logo-badge .badge-logo-img {
+    width: 22px;
+    height: 22px;
+  }
+
   .top-controls {
     gap: 8px;
     flex-shrink: 0;
@@ -344,8 +358,10 @@
 
   #page-1 .page-content-wrapper,
   #page-10 .page-content-wrapper {
-    min-height: calc(100dvh - 104px) !important;
-    justify-content: center !important;
+    min-height: 0 !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+    padding-top: 2px !important;
   }
 
   .page-header-banner {
@@ -355,14 +371,19 @@
   }
 
   .page-title-box {
-    flex: 1 1 220px;
+    flex: 1 1 0%;
     min-width: 0;
   }
 
   .page-title-box h2 {
+    display: block;
     font-size: clamp(1rem, 3.2vw, 1.3rem);
-    flex-wrap: wrap;
+    line-height: 1.25;
     overflow-wrap: anywhere;
+  }
+
+  .page-title-box h2 i {
+    margin-right: 6px;
   }
 
   .page-title-box p {
@@ -395,9 +416,14 @@
   }
 
   .logo-badge {
-    font-size: clamp(0.72rem, 3.1vw, 0.85rem);
+    font-size: clamp(0.68rem, 2.9vw, 0.85rem);
     padding: 4px 10px;
-    max-width: calc(100% - 100px);
+    max-width: calc(100% - 104px);
+  }
+
+  .logo-badge .badge-logo-img {
+    width: 20px;
+    height: 20px;
   }
 
   .page-footer-nav {
@@ -417,6 +443,12 @@
   .page-header-banner {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
+  }
+
+  .page-title-box {
+    flex: none !important;
+    width: 100%;
   }
 
   .page-header-banner > .arcade-btn,

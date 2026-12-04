@@ -37,8 +37,8 @@
     <!-- Top Floating Utility Bar -->
     <header class="top-utility-bar">
       <div class="logo-badge">
-        <span class="badge-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-        <span>ArithmaSchool 🦉 Gaussy</span>
+        <img src="assets/lambang_um.jpg" alt="Lambang Universitas Negeri Malang" class="badge-logo-img">
+        <span>Universitas Negeri Malang</span>
       </div>
 
       <div class="top-controls">
@@ -77,6 +77,48 @@
       
       <div id="modal-actions" style="display: flex; gap: 10px; justify-content: center;">
         <button id="modal-btn-confirm" class="arcade-btn btn-mint btn-sm" onclick="closeModal()">OK, SIAP!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Profil Dosen Pembimbing & Penyusun -->
+  <div id="team-profile-modal" class="arcade-modal-backdrop" onclick="if(event.target===this) closeTeamProfileModal()">
+    <div class="arcade-modal-card team-profile-modal-card">
+      <div class="team-profile-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 24px;">🎓</span>
+          <h3 style="font-family: var(--font-arcade); font-size: 18px; font-weight: 700; color: var(--dark-outline); margin: 0;">Profil Pengembang Media</h3>
+        </div>
+        <button type="button" class="team-profile-close-btn" onclick="closeTeamProfileModal()" aria-label="Tutup Profil">✕</button>
+      </div>
+
+      <div class="team-advisor-box">
+        <div class="team-role-pill">👨‍🏫 Dosen Pembimbing</div>
+        <div class="team-advisor-name">Prof. Dr. Abd. Qohar, M.T.</div>
+        <div class="team-univ-label">Universitas Negeri Malang</div>
+      </div>
+
+      <div class="team-authors-heading">👩‍💻 Tim Penyusun</div>
+      <div class="team-authors-grid">
+        <div class="team-author-card">
+          <div class="team-author-photo-wrap">
+            <img src="assets/penyusun_jihan.jpg" alt="Jihan Nailatul Lutfillah" class="team-author-photo">
+          </div>
+          <div class="team-author-name">Jihan Nailatul Lutfillah</div>
+          <div class="team-author-nim">NIM. 240311600249</div>
+        </div>
+
+        <div class="team-author-card">
+          <div class="team-author-photo-wrap">
+            <img src="assets/penyusun_ilham.jpg" alt="Moch Ilhamul Mursalin" class="team-author-photo">
+          </div>
+          <div class="team-author-name">Moch Ilhamul Mursalin</div>
+          <div class="team-author-nim">NIM. 240311600523</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; display: flex; justify-content: center;">
+        <button type="button" class="arcade-btn btn-mint btn-sm" onclick="closeTeamProfileModal()">TUTUP</button>
       </div>
     </div>
   </div>

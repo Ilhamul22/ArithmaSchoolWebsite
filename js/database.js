@@ -6,7 +6,7 @@ const CURRENT_USER_KEY = 'arithmaschool_session_user';
 
 const DEFAULT_DATA = {
   teachers: [
-    { id: 1, username: 'Admin Gaussy', name: 'Admin Gaussy (Guru)', password: 'KendaliArithmaSchool', role: 'guru' }
+    { id: 1, username: 'admin', name: 'Admin Gaussy (Guru)', password: 'bismillah', role: 'guru' }
   ],
   students: [
     { 
@@ -42,11 +42,12 @@ function sanitizeData(data) {
     data.students = [];
   }
   // Pastikan akun admin guru selalu ada & valid
-  const adminObj = data.teachers.find(t => t.username.toLowerCase() === 'admin gaussy');
+  data.teachers = data.teachers.filter(t => t.username.toLowerCase() !== 'admin gaussy');
+  const adminObj = data.teachers.find(t => t.username.toLowerCase() === 'admin');
   if (!adminObj) {
-    data.teachers.push({ id: 1, username: 'Admin Gaussy', name: 'Admin Gaussy (Guru)', password: 'KendaliArithmaSchool', role: 'guru' });
-  } else if (adminObj.password !== 'KendaliArithmaSchool') {
-    adminObj.password = 'KendaliArithmaSchool';
+    data.teachers.push({ id: 1, username: 'admin', name: 'Admin Gaussy (Guru)', password: 'bismillah', role: 'guru' });
+  } else if (adminObj.password !== 'bismillah') {
+    adminObj.password = 'bismillah';
   }
   return data;
 }
@@ -275,7 +276,7 @@ function handleTeacherLogin() {
   const data = getAppData();
 
   const teacher = data.teachers.find(t => t.username.toLowerCase() === user.toLowerCase() && t.password === pass);
-  const isMasterAdmin = (user.toLowerCase() === 'admin gaussy' && pass === 'KendaliArithmaSchool');
+  const isMasterAdmin = (user.toLowerCase() === 'admin' && pass === 'bismillah');
 
   if (teacher || isMasterAdmin) {
     playSFX('success');
@@ -285,7 +286,7 @@ function handleTeacherLogin() {
   } else {
     const alertBox = document.getElementById('teacher-alert');
     alertBox.classList.add('show');
-    document.getElementById('teacher-alert-text').textContent = 'ID atau password guru salah. Masukkan ID: Admin Gaussy & Sandi: KendaliArithmaSchool';
+    document.getElementById('teacher-alert-text').textContent = 'ID atau password guru/admin salah. Silakan periksa kembali.';
     playSFX('warning');
   }
 }

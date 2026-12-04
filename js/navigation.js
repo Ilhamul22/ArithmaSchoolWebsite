@@ -21,17 +21,18 @@ function navigateTo(pageNumber) {
     pageNumber = 2;
   }
 
-  // SISTEM KUNCI BERURUTAN: SEMENTARA DINONAKTIFKAN untuk keperluan pengecekan konten
-  // TODO: Aktifkan kembali blok ini setelah pengecekan selesai:
-  // const p = currentSessionStudent ? currentSessionStudent.progress : {};
-  // const m1Done = p && (p.menu1Completed || (p.menu1Correct || 0) >= 10);
-  // const m2Done = p && (p.menu2Completed || (p.menu2CompletedCases || []).length >= 4);
-  // if (pageNumber === 8 && !m1Done) {
-  //   showAudioToast('🔒 Menu 2 masih TERKUNCI!...', 'fa-lock'); return;
-  // }
-  // if (pageNumber === 9 && !m2Done) {
-  //   showAudioToast('🔒 Menu 3 masih TERKUNCI!...', 'fa-lock'); return;
-  // }
+  // SISTEM KUNCI BERURUTAN: Menu 2 terbuka setelah Menu 1 tuntas, Menu 3 terbuka setelah Menu 2 tuntas
+  const p = currentSessionStudent ? currentSessionStudent.progress : {};
+  const m1Done = p && (p.menu1Completed || (p.menu1Correct || 0) >= 10);
+  const m2Done = p && (p.menu2Completed || (p.menu2CompletedCases || []).length >= 4);
+  if (pageNumber === 8 && !m1Done) {
+    showAudioToast('🔒 Menu 2 masih TERKUNCI! Selesaikan Menu 1 (10 kartu benar) terlebih dahulu.', 'fa-lock');
+    return;
+  }
+  if (pageNumber === 9 && !m2Done) {
+    showAudioToast('🔒 Menu 3 masih TERKUNCI! Selesaikan Menu 2 (4 kasus) terlebih dahulu.', 'fa-lock');
+    return;
+  }
 
   const pages = document.querySelectorAll('.screen-page');
   pages.forEach(p => p.classList.remove('active'));
@@ -160,6 +161,18 @@ function showModal(title, msg, type = 'info', onConfirm = null, isConfirm = fals
 function closeModal() {
   playSFX('click');
   const modal = document.getElementById('arcade-modal');
+  if (modal) modal.style.display = 'none';
+}
+
+function openTeamProfileModal() {
+  playSFX('click');
+  const modal = document.getElementById('team-profile-modal');
+  if (modal) modal.style.display = 'flex';
+}
+
+function closeTeamProfileModal() {
+  playSFX('click');
+  const modal = document.getElementById('team-profile-modal');
   if (modal) modal.style.display = 'none';
 }
 
