@@ -436,7 +436,7 @@
 }
 
 @media (max-width: 768px) {
-  /* Khusus tampilan HP: dorong tombol Mulai Petualangan & Profil Pengembang ke bawah agar bagian tengah tidak menumpuk */
+  /* Khusus tampilan HP: posisikan maskot + bubble di tengah antara judul dan tombol bawah */
   #page-1 .page-content-wrapper {
     flex: 1 1 auto !important;
     justify-content: flex-start !important;
@@ -444,9 +444,15 @@
     padding-bottom: 12px !important;
   }
 
-  #page-1 .page-content-wrapper > div:last-child {
+  #page-1 .page-content-wrapper > div:nth-child(2) {
     margin-top: auto !important;
-    padding-top: 24px;
+    margin-bottom: auto !important;
+    padding: 12px 0;
+  }
+
+  #page-1 .page-content-wrapper > div:last-child {
+    margin-top: 0 !important;
+    padding-top: 8px;
   }
 }
 
